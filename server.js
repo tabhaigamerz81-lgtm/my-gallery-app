@@ -185,7 +185,25 @@ app.delete('/api/backup/:id', auth, (req, res) => {
   res.json({ ok: true });
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve frontend files safely from the repository root
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+const publicFiles = new Set([
+  'style.css',
+  'app.js',
+  'manifest.json',
+  'sw.js',
+  'icon-192.png',
+  'icon-512.png',
+  'icon.svg'
+]);
+
+app.get('/:file', (req, res, next) => {
+  if (!publicFiles.has(req.params.file)) return next();
+  res.sendFile(path.join(__dirname, req.params.file));
+});
 app.use((err, req, res, next) => {
   if (err && err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'File too large' });
   console.error(err);
