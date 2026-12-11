@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>Gallery</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Gallery</h1>
+  <input id="search" type="search" placeholder="Search by name or date" aria-label="Search">
+  <div class="actions">
+    <button id="btnSelect" class="ghost">Select</button>
+    <button id="btnAdd" class="primary">+ Add</button>
+    <button id="btnAcct" class="ghost" aria-label="Account">
+      <span id="acctDot" class="dot" hidden></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav id="chips" class="chips">
+  <button data-f="all" class="on">All</button>
+  <button data-f="image">Photos</button>
+  <button data-f="video">Videos</button>
+  <button data-f="fav">Favorites</button>
+  <button data-f="nobackup">Not backed up</button>
+</nav>
+
+<div id="selbar" class="selbar" hidden>
+  <span id="selCount">0 selected</span>
+  <span class="grow"></span>
+  <button id="selAll" class="ghost">All</button>
+  <button id="selFav" class="ghost">Favorite</button>
+  <button id="selBackup" class="ghost">Back up</button>
+  <button id="selDel" class="danger">Delete</button>
+  <button id="selCancel" class="ghost">Done</button>
+</div>
+
+<div id="status" class="status" hidden></div>
+
+<main id="grid"></main>
+
+<div id="empty" class="empty" hidden>
+  <div class="big">No photos or videos yet</div>
+  <p>Tap <b>+ Add</b> to pick from your device, or drag and drop files here.</p>
+  <button id="emptyAdd" class="primary">Add photos &amp; videos</button>
+</div>
+
+<button id="fab" class="fab" aria-label="Add">+</button>
+<input id="picker" type="file" accept="image/*,video/*" multiple hidden>
+<div id="dropHint" class="drophint" hidden>Drop to add to gallery</div>
+
+<!-- Viewer -->
+<div id="viewer" class="viewer" hidden>
+  <div class="vbar">
+    <button id="vClose" aria-label="Close">&#x2715;</button>
+    <span id="vTitle" class="vtitle"></span>
+    <button id="vFav" aria-label="Favorite">&#9825;</button>
+    <button id="vBackup" aria-label="Back up">&#9729;</button>
+    <button id="vShare" aria-label="Share">&#8599;</button>
+    <button id="vDown" aria-label="Download">&#8681;</button>
+    <button id="vInfo" aria-label="Info">&#9432;</button>
+    <button id="vDel" aria-label="Delete">&#128465;</button>
+  </div>
+  <button id="vPrev" class="nav prev" aria-label="Previous">&#8249;</button>
+  <div id="vStage" class="stage"></div>
+  <button id="vNext" class="nav next" aria-label="Next">&#8250;</button>
+  <div id="vInfoBox" class="infobox" hidden></div>
+</div>
+
+<!-- Account dialog -->
+<dialog id="acct">
+  <form method="dialog" class="dhead"><h2>Cloud backup</h2><button class="ghost" aria-label="Close">&#x2715;</button></form>
+  <div id="acctOut">
+    <p class="muted">Log in with your email to back up your gallery and restore it on any device.</p>
+    <label>Email<input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input id="aPass" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
+    <div class="row">
+      <button id="aLogin" class="primary">Log in</button>
+      <button id="aRegister" class="ghost">Create account</button>
+    </div>
+  </div>
+  <div id="acctIn" hidden>
+    <p>Signed in as <b id="aWho"></b></p>
+    <div class="meter"><div id="aBar"></div></div>
+    <p id="aUse" class="muted"></p>
+    <div class="row">
+      <button id="aBackupNow" class="primary">Back up now</button>
+      <button id="aRestore" class="ghost">Restore from cloud</button>
+    </div>
+    <label class="check"><input id="aAuto" type="checkbox"> Back up new photos automatically</label>
+    <button id="aLogout" class="ghost wide">Log out</button>
+  </div>
+  <details>
+    <summary>Advanced</summary>
+    <label>Server address (leave empty to use this site)<input id="aServer" placeholder="https://my-server.example.com"></label>
+    <p class="muted" id="aStorage"></p>
+  </details>
+  <p id="aMsg" class="msg" role="alert"></p>
+</dialog>
+
+<!-- Confirm dialog -->
+<dialog id="confirm">
+  <p id="cText"></p>
+  <label class="check" id="cCloudWrap" hidden><input id="cCloud" type="checkbox"> Also delete from cloud backup</label>
+  <div class="row end">
+    <button id="cNo" class="ghost">Cancel</button>
+    <button id="cYes" class="danger">Delete</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
